@@ -790,8 +790,12 @@ function setupSystem(w, mode) {
         extra.push(['angular acceleration', behaviour ? 639.4 : 0, -2000, 2000, 0.1]);
     }
     if (hairDemo) {
-        extra.unshift(['hair strands', 29, 0, 64, 1],
-            ['hair curl (°)', 14, 0, 40, 1], ...Object.values(typeColours));
+        extra.unshift(['hair strands', 19, 0, 64, 1],
+            ['hair curl (°)', 36, 0, 40, 1],
+            ['min strand growth time (s)', 4, 0, 60, 0.5],
+            ['max strand growth time (s)', 35, 0, 60, 0.5],
+            ['max connection age (s)', 10, 0, 30, 0.25],
+            ...Object.values(typeColours));
     }
     if (mode === 'docks' || search) {
         extra.push(['docks', 4, 1, 12, 1]);
@@ -857,6 +861,7 @@ function setupSystem(w, mode) {
         const c = new Cell(x, y, r);
         c.col = col;
         c.row = row;
+        c.bornAt = w.time;
         c.age = newborn ? 0 : 1;
         c.color = hairDemo ? w.params[typeColours[type][0]] : '#fff';
         c.hair = hairScale > 0;
@@ -865,6 +870,10 @@ function setupSystem(w, mode) {
         c.docks = makeDocks(r, type);
         w.cells.push(c);
         return c;
+    }
+
+    function acceptsConnections(c) {
+        return !hairDemo || w.time - c.bornAt < w.params['max connection age (s)'];
     }
 
     function jointCompliance() {
@@ -938,6 +947,11 @@ function setupSystem(w, mode) {
 
     w.changeParam = (name, previous) => {
         const p = w.params;
+        if (name === 'min strand growth time (s)') {
+            p['max strand growth time (s)'] = Math.max(p[name], p['max strand growth time (s)']);
+        } else if (name === 'max strand growth time (s)') {
+            p['min strand growth time (s)'] = Math.min(p[name], p['min strand growth time (s)']);
+        }
         if (hairDemo && name.endsWith(' colour')) {
             for (const c of w.cells) {
                 c.color = p[typeColours[c.type][0]];
@@ -1184,6 +1198,11 @@ function setupSystem(w, mode) {
                 connect(parent, slot, child, 2);
             } else if (hairDemo) {
                 w.divisionTurn++;
+                const minTime = p['min strand growth time (s)'];
+                const timeRange = p['max strand growth time (s)'] - minTime;
+                function strandCanGrow(root) {
+                    return w.time - root.bornAt < minTime + root.growthFraction * timeRange;
+                }
                 const sites = [], divided = new Set();
                 const sizes = new Map(), roots = new Map();
                 let strands = 0;
@@ -1195,6 +1214,9 @@ function setupSystem(w, mode) {
                         const ball = c.growthParent.ball;
                         roots.set(ball, (roots.get(ball) ?? 0) + 1);
                         strands++;
+                    }
+                    if (!acceptsConnections(c)) {
+                        continue;
                     }
                     for (const [slot, dock] of c.docks.entries()) {
                         const lateral = c.docks.length === 4 &&
@@ -1216,7 +1238,7 @@ function setupSystem(w, mode) {
                     // Give a ball time to fill out before its surface sprouts strands.
                     const ball = parent.ball, size = sizes.get(ball);
                     const rootCount = roots.get(ball) ?? 0;
-                    const firstSprout = ball === cells[0] ? 14 : 7;
+                    const firstSprout = ball === cells[0] ? 14 : 4;
                     const sprout = !parent.strand && strands < p['hair strands'] &&
                         size >= firstSprout + 6 * rootCount && random(w) < 0.2;
                     const side = parent.hair && slot !== 0;
@@ -1224,17 +1246,19 @@ function setupSystem(w, mode) {
                     if (body && (size >= 32 || w.divisionTurn - ball.lastBallDivision < 3)) {
                         continue;
                     }
-                    if (!body && !sprout && (!parent.strand || (slot !== 0 && !side))) {
+                    if (!body && !sprout && (!parent.strand || (slot !== 0 && !side) ||
+                        !strandCanGrow(parent.strand))) {
                         continue;
                     }
                     const hairScale = body ? 0
                         : sprout ? 1 - 0.2 * (strands % 3) : parent.strand.sizeScale;
                     const angle = parent.angle + parent.docks[slot].angle;
-                    const r = p['cell size'] * (hairScale || 1);
+                    // A newborn bundle cell can fit into a crowded crossing before it grows.
+                    const r = p['cell size'] * (body && ball !== cells[0] ? 0.6 : hairScale || 1);
                     const pitch = parent.radius + r + p['dock gap'];
                     const x = parent.x + pitch * Math.cos(angle);
                     const y = parent.y + pitch * Math.sin(angle);
-                    const pitchAdult = 2 * r + p['dock gap'];
+                    const pitchAdult = 2 * p['cell size'] + p['dock gap'];
                     if (body && Math.hypot(x - ball.x, y - ball.y) >
                         pitchAdult * (0.65 * Math.sqrt(size) + 0.6)) {
                         continue;
@@ -1266,6 +1290,7 @@ function setupSystem(w, mode) {
                         }
                         if (sprout) {
                             child.launchAngle = (2 * random(w) - 1) * Math.PI / 3;
+                            child.growthFraction = random(w);
                             child.curlSign = strands % 2 ? -1 : 1;
                             roots.set(ball, rootCount + 1);
                             strands++;
@@ -1276,6 +1301,8 @@ function setupSystem(w, mode) {
                 if (divided.size < budget) {
                     const links = w.joints.filter(j => j.a.hair && j.b.hair &&
                         !j.a.side && !j.b.side && j.a.strand === j.b.strand &&
+                        strandCanGrow(j.a.strand) &&
+                        acceptsConnections(j.a) && acceptsConnections(j.b) &&
                         j.da === j.a.docks[0] && j.db === j.b.docks[j.b.docks.length / 2] &&
                         w.divisionTurn - j.a.strand.lastExtension >= 3);
                     while (links.length && divided.size < budget) {
@@ -1409,6 +1436,7 @@ function setupSystem(w, mode) {
                 ? cells.filter(c => c.ball === c) : null;
             w.grid.build(w, 2 * largest + range);
             for (const [i, a] of cells.entries()) {
+                const openA = acceptsConnections(a);
                 w.grid.visit(a, a.radius + largest + range, j => {
                     const b = cells[j];
                     if (j <= i || a === w.dragging || b === w.dragging) {
@@ -1421,12 +1449,16 @@ function setupSystem(w, mode) {
                     // Two strands meeting can seed one ball, with room to grow around it.
                     if (centres && a.hair && b.hair && a.strand !== b.strand &&
                         gap <= 0.1 * Math.min(a.radius, b.radius)) {
-                        const bud = b === b.strand || b.side ? a : b;
-                        if (!bud.side && bud !== bud.strand && p.docks >= bud.docks.length &&
+                        // A young cell can bud against an older strand without bonding to it.
+                        const bud = a === a.strand || (b !== b.strand && b.bornAt >= a.bornAt)
+                            ? b : a;
+                        if (bud !== bud.strand && acceptsConnections(bud) &&
+                            p.docks >= bud.docks.length &&
                             centres.every(c =>
                             Math.hypot(c.x - bud.x, c.y - bud.y) > 8 * p['cell size'])) {
                             bud.ball = bud;
                             bud.hair = false;
+                            bud.side = false;
                             bud.sizeScale = 1;
                             bud.lastBallDivision = w.divisionTurn;
                             centres.push(bud);
@@ -1440,6 +1472,9 @@ function setupSystem(w, mode) {
                                 bud.docks[Math.floor(k * bud.docks.length / old.length)] = dock;
                             }
                         }
+                    }
+                    if (!openA || !acceptsConnections(b)) {
+                        return;
                     }
                     for (const [ia, da] of a.docks.entries()) {
                         if (da.joint) {
@@ -1485,6 +1520,9 @@ function setupSystem(w, mode) {
             const range = w.params['connection range'];
             ctx.fillStyle = 'rgba(160,160,160,0.32)';
             for (const c of w.cells) {
+                if (!acceptsConnections(c)) {
+                    continue;
+                }
                 for (const d of c.docks) {
                     const [x, y] = c.worldPoint(d.offset), a = c.angle + d.angle;
                     ctx.beginPath();
@@ -1536,8 +1574,8 @@ function setupSystem(w, mode) {
         : [fixedSheet ? 512 : 256, count, cellSize, ...settings];
     if (hairDemo) {
         const defaults = {'dock gap': 0.25, docks: 8, 'dock alignment': 0.25,
-            'connection range': 4, 'strain threshold': 2.3, 'division interval': 0.15,
-            'max divisions per turn': 12};
+            'connection range': 4, 'strain threshold': 2.3, 'division interval': 0.05,
+            'max divisions per turn': 33};
         for (const spec of extra) {
             spec[1] = defaults[spec[0]] ?? spec[1];
         }

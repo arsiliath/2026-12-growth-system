@@ -18,7 +18,8 @@ const mainParams = {
     'interior-division': ['division interval', 'connection range', 'connection angle', 'docks'],
     'interior-strain': ['strain threshold', 'division interval', 'connection range',
         'connection angle', 'docks'],
-    'grow-hair': ['hair strands', 'hair curl (°)', 'max divisions per turn', 'docks',
+    'grow-hair': ['hair strands', 'hair curl (°)', 'min strand growth time (s)',
+        'max strand growth time (s)', 'max divisions per turn', 'docks', 'max connection age (s)',
         ...Object.values(typeColours).map(([name]) => name)]
 };
 
