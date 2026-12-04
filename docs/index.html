@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <base target="_blank">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <style>
+        body { margin: 0; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
+        main { max-width: 58rem; margin-inline: auto; }
+        h1 { margin-block: 2.5rem 0.875rem; font-size: 2.25rem; }
+        .byline { display: flex; flex-wrap: wrap; gap: 0.75em;
+            margin-block: 0 3rem; font-size: 1rem; }
+        h2 { margin-block: 2rem 0.5rem; }
+        article > h2:not(:first-child) { margin-block-start: 5rem; }
+        #outline { display: none; }
+        @media (min-width: 80rem) {
+            .sections { display: grid; grid-template-columns: 0 minmax(0, 1fr);
+                align-items: first baseline; margin-block-start: 2rem; }
+            .sections article > h2:first-child { margin-block-start: 0; }
+            #outline { display: grid; gap: 0.4rem; position: sticky; top: 1.5rem;
+                justify-self: end; width: 10rem; margin-right: min(3rem, calc(50vw - 39.5rem));
+                max-height: calc(100vh - 3rem); overflow-y: auto; }
+            #outline a { color: #666; text-decoration: none; }
+            #outline a[aria-current="location"] { color: #000; }
+            #outline a:hover, #outline a:focus-visible { text-decoration: underline; }
+        }
+        section { margin-block-end: 3rem; display: grid; gap: 0 1rem;
+            grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); align-items: start; }
+        .dock-grid { display: flex; align-items: center; gap: clamp(0.2rem, 0.6vw, 0.5rem);
+            margin: 0 0 2rem; }
+        .dock-grid span { font-size: clamp(1.375rem, 3vw, 2rem); font-weight: bold; line-height: 1; }
+        .dock-grid canvas { min-width: 0; width: min(10rem, calc((100% - 6rem) / 4)); }
+        .dock-grid canvas:not(:last-of-type) { opacity: 0.6; }
+        .dock-grid span:not(:last-of-type) { opacity: 0.3; }
+        .paper-figures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: clamp(1.5rem, 4vw, 3rem); max-width: 40.5rem; margin: 1rem 0 2rem; }
+        .paper-figures figure { margin: 0; }
+        .paper-figures img, .paper-figures a > svg { display: block; width: 100%; height: auto; }
+        .paper-figures figcaption { margin-top: 0.5rem; font-size: 0.875rem; }
+        section p { grid-column: 1 / -1; }
+        section > p + p { margin-block-start: 0; }
+        h2 + section > p { margin-block-start: 0; }
+        canvas { width: 100%; height: auto; aspect-ratio: 1; background: black;
+            image-rendering: pixelated; border-radius: 1px; }
+        section > div { display: grid; gap: 0.15rem; margin-bottom: 1rem;
+            font: 0.75rem system-ui, sans-serif; }
+        .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5em;
+            margin-block-start: 0.75rem; }
+        .actions button { font: inherit; color: inherit; cursor: pointer;
+            padding: 0; border: 0; background: transparent; }
+        .actions button:first-child { padding: 5px 8px; border-radius: 2px; background: #ddd; }
+        .actions button:first-child:hover { background: #eee; }
+        .reset-params { margin-inline: 0.75em; }
+        .actions button + button:hover { text-decoration: underline; }
+        section label { display: grid; grid-template-columns: 1fr minmax(5rem, 1.75fr) 9ch;
+            align-items: center; gap: 0.4rem; }
+        label[hidden] { display: none; }
+        input[type=range] { width: calc(100% + 3ch); margin: 0; font: inherit; accent-color: #68747a; }
+        output { margin-inline-start: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+        @media (max-width: 40rem) {
+            section { grid-template-columns: minmax(0, 1fr); }
+            canvas { width: 75%; }
+        }
+    </style>
+    <title>2019 Growth System</title>
+</head>
+<body bgcolor="#ffffff" text="#111111">
+<main>
+    <h1>2019 Growth System</h1>
+    <h2 class="byline">Arsiliath <time datetime="2026-12-01">2026-12-01</time></h2>
+    <p>
+    </p>
+
+    <div class="sections">
+    <nav id="outline" aria-label="Page outline"></nav>
+    <article>
+    <h2>Cells</h2>
+     <section>
+        <p id="single">
+            Begin with a particle. Here I call it a cell.
+        </p>
+        <canvas aria-labelledby="single" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="bounce">
+            Add a physics system for collision handling and forces. We will use an LLM implementation
+            of <a href="https://www.youtube.com/watch?v=jrvJFzrF3kg">XPBD</a>
+            <a href="https://doi.org/10.1145/2994258.2994272">[Macklin et al. 2016]</a>, based on code from
+            <em>Ten Minute Physics</em> <a
+                href="https://github.com/matthias-research/pages/tree/62fa5a972572338a9afb7f50bfd22aa8d7d90e19/tenMinutePhysics">[Müller 2025]</a>.</p>
+        <canvas aria-labelledby="bounce" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="pit">Many cells make a bouncy ball pit.</p>
+        <canvas aria-labelledby="pit" tabindex="0"></canvas>
+    </section>
+
+    <section>
+        <p id="colour-forces">This is a basecamp. From here you can try simple rules. Below, cell colours have different attraction forces.</p>
+        <canvas aria-labelledby="colour-forces" tabindex="0"></canvas>
+    </section>
+
+
+    <h2>Docks</h2>
+    <section>
+        <p id="docks">
+            I added attachment points to particles, which I called docks. This was inspired by <a href="https://en.wikipedia.org/wiki/Cadherin">cadherins</a> and the adherens junction. 
+        </p>
+        <canvas aria-labelledby="docks" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="dock-string">Cell docks can connect, forming a string of cells. A connected dock is blue. Drag a cell to move it.</p>
+        <canvas aria-labelledby="dock-string" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="dock-string-behaviour">This is also a camp to explore from. For example, below is gravity and angular acceleration.</p>
+        <canvas aria-labelledby="dock-string-behaviour" tabindex="0"></canvas>
+    </section>
+
+
+    <h2>Cell Division</h2>
+    <section>
+        <p id="division">Next I added cell division. Below, a cell divides in one of the dock directions</p>
+        <canvas aria-labelledby="division" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="oriented-sheet">If a cell only divides in one direction, it makes a "worm". I've done a lot of time on worm-related projects recently.</p>
+        <canvas aria-labelledby="oriented-sheet" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="oriented-mesh">Beyond a single strand, we can also divide along a connected grid.</p>
+        <canvas aria-labelledby="oriented-mesh" tabindex="0"></canvas>
+    </section>
+
+    <h2>Curl</h2>
+    <section>
+        <p id="differential-sheet">I experimented a lot with curling. If cells on one side tighten, while cells on the other side expand, it naturally curls.</p>
+        <canvas aria-labelledby="differential-sheet" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="dividing-string">A curling worm.</p>
+        <canvas aria-labelledby="dividing-string" tabindex="0"></canvas>
+    </section>
+
+
+    <h2>Division Details</h2>
+    <p>I spent a lot of time thinking about how to handle cell division.</p>
+    <p>Consider a grid of connected cells.</p>
+    <figure class="dock-grid">
+        <canvas data-grid="intact" role="img" aria-label="Three by three grid of connected cells"></canvas>
+    </figure>
+    <p>Say I want to divide the centre cell...</p>
+    <figure class="dock-grid">
+        <canvas data-grid="selected" role="img" aria-label="The centre cell is red"></canvas>
+    </figure>
+    <p>Since the centre cell's docks are all already connected, I can disconnect one.</p>
+    <figure class="dock-grid">
+        <canvas data-grid="selected" role="img" aria-label="All four centre docks are connected"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="open" role="img" aria-label="The bond to the right neighbour is gone"></canvas>
+    </figure>
+    <p>Then divide in that direction.</p>
+    <figure class="dock-grid">
+        <canvas data-grid="selected" role="img" aria-label="All four centre docks are connected"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="open" role="img" aria-label="The bond to the right neighbour is gone"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="divided" role="img" aria-label="The new child has four open docks"></canvas>
+    </figure>
+    <p>Then I connect the divided cell on the right with its “parent” and the cell the parent
+        disconnected from before dividing.</p>
+    <figure class="dock-grid">
+        <canvas data-grid="selected" role="img" aria-label="The original connected grid"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="open" role="img" aria-label="The right-hand bond is removed"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="divided" role="img" aria-label="The new child has four open docks"></canvas>
+        <span aria-hidden="true">⟶</span>
+        <canvas data-grid="joined" role="img" aria-label="Two red bonds join parent, child and right neighbour"></canvas>
+    </figure>
+    <p>This process is delicate in both theory and practice.
+    </p>
+        
+    <p>
+        In theory, it's not obvious how to do the reconnection. Above, the "new" cell now has only 2 docks connected, so it will be flimsy. If we repeat the process, there will be a weird strand inside the grid. 
+    </p>
+    <p>In practice, especially on the GPU, any solution was tricky to implement pre-LLM.
+        <a href="https://www.instagram.com/space.filler.art/">Alex Miller</a> aptly called it
+        “bookkeeping”.</p>
+    <p><a href="https://www.georgehart.com/Growth/GrowthForms.pdf">George Hart</a> and
+        <a href="https://doc.gold.ac.uk/aisb50/AISB50-S12/AISB50-S12-Lomas-paper.pdf">Andy Lomas</a>
+        take the approach of delicately disconnecting and recomputing mesh edges.</p>
+    <div class="paper-figures">
+        <figure>
+            <a href="https://www.georgehart.com/Growth/GrowthForms.pdf#page=3">
+                <svg viewBox="0 0 470 913" role="img" aria-label="Top to bottom: the original vertex,
+                    two connected vertices, and their reconnection to the surrounding mesh.">
+                    <defs>
+                        <image id="hart-panels" href="2026-12-04-hart-division.png" width="967" height="299"/>
+                    </defs>
+                    <svg x="85" width="300" height="299" viewBox="3 0 300 299"><use href="#hart-panels"/></svg>
+                    <svg x="85" y="307" width="300" height="299" viewBox="307 0 300 299"><use href="#hart-panels"/></svg>
+                    <svg x="85" y="614" width="300" height="299" viewBox="659 0 300 299"><use href="#hart-panels"/></svg>
+                </svg>
+            </a>
+            <figcaption>Cell division in <em>Growth Forms</em>. Reproduced from
+                <a href="https://www.georgehart.com/Growth/GrowthForms.pdf#page=3">Hart [2009, Fig. 2]</a>.</figcaption>
+        </figure>
+        <figure>
+            <a href="https://doc.gold.ac.uk/aisb50/AISB50-S12/AISB50-S12-Lomas-paper.pdf#page=4">
+                <img src="2026-12-04-lomas-division.png" alt="Figure 7 from Andy Lomas’s Cellular Forms, showing how mesh edges change during division.">
+            </a>
+            <figcaption>Cell division in <em>Cellular Forms</em>. Reproduced from
+                <a href="https://doc.gold.ac.uk/aisb50/AISB50-S12/AISB50-S12-Lomas-paper.pdf#page=4">Lomas [2014, Fig. 7]</a>.</figcaption>
+        </figure>
+    </div>
+
+    <p><a href="https://www.youtube.com/watch?v=iIpwbbkFi-8">Lomas's work</a> was a direct inspiration for me.</p>
+
+    <h2>Auto Connection</h2>
+
+    <section>
+        <p id="dock-range">Rather than compute the edges procedurally like Lomas and Hart, I instead had open docks automatically connect to each other, based on various rules.</p>
+        <canvas aria-labelledby="dock-range" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="interior-division">So on division, I disconnected the parent and child from everything, then connected the parent and child by the dock that the parent divided on, then let new connections form automatically.</p>
+        <canvas aria-labelledby="interior-division" tabindex="0"></canvas>
+    </section>
+    <section>
+        <p id="interior-strain">But, as you can see above, the interior cells get "squished" because their neighbors are unwilling to move.</p>
+        <p>So I had cells disconnect if there is too much strain.</p>
+        <p>Below, strain is shown by the size of the red line connecting docks.</p>
+        <canvas aria-labelledby="interior-strain" tabindex="0"></canvas>
+    </section>
+
+
+
+    <h2>Growth</h2>
+    <section>
+        <p id="grow-hair">From here, there are many variations. For example, we can have different cell types that preferentially adhere, or have different dock counts or growth rates, or run it on the GPU to try millions of cells.</p>
+        <p>Below is a rough sketch with strands.</p>
+        <canvas aria-labelledby="grow-hair" tabindex="0"></canvas>
+
+    </section>
+
+
+    <p>The code for these demos is here: <a href="2026-11-25-system.js">system.js.</a> It is written by Astra, based on my old hand coded Unity and CUDA repos, as well as Müller's <a href="https://github.com/matthias-research/pages">10 minute physics repo</a>.</p>
+
+
+    <p>Please <a href="https://x.com/arsiliath">tag</a> me and let me know what you make with this.</p>
+
+
+    <h2 id="references">References</h2>
+
+    <ul>
+        <li>Bader, C., Patrick, W. G., Kolb, D., Hays, S. G., Keating, S., Sharma, S., Dikovsky,
+            D., Belocon, B., Weaver, J. C., Silver, P. A. and Oxman, N. (2016). <a
+            href="https://fab.cba.mit.edu/classes/865.18/design/generative/resample.pdf">Grown,
+            printed, and biologically augmented: An additively manufactured microfluidic wearable,
+            functionally templated for synthetic microbes</a>. <em>3D Printing and Additive
+            Manufacturing</em>, 3(2), pp. 79–89.</li>
+        <li>Cooper, M. (music) and Lomas, A. (visuals). (2014).
+            <a href="https://www.youtube.com/watch?v=iIpwbbkFi-8"><em>Seething</em></a> [music video].</li>
+        <li>Hart, G. W. (2009). <a href="https://www.georgehart.com/Growth/GrowthForms.pdf">Growth
+            forms</a>. <em>Proceedings of Bridges 2009: Mathematics, Music, Art, Architecture,
+            Culture</em>, pp. 207–214.</li>
+        <li id="lomas-2014">Lomas, A. (2014). <a
+            href="https://doc.gold.ac.uk/aisb50/AISB50-S12/AISB50-S12-Lomas-paper.pdf">Cellular
+            forms: An artistic exploration of morphogenesis</a>. <em>Proceedings of the 50th
+            Anniversary Convention of the AISB</em>.</li>
+        <li id="macklin-2016">Macklin, M., Müller, M. and Chentanez, N. (2016). <a
+            href="https://doi.org/10.1145/2994258.2994272">XPBD: Position-based simulation of
+            compliant constrained dynamics</a>. <em>Proceedings of the 9th International
+            Conference on Motion in Games</em>, pp. 49–54.</li>
+        <li>Macklin, M., Storey, K., Lu, M., Terdiman, P., Chentanez, N., Jeschke, S. and Müller,
+            M. (2019). <a href="https://doi.org/10.1145/3309486.3340247">Small steps in physics
+            simulation</a>. <em>ACM SIGGRAPH/Eurographics Symposium on Computer Animation</em>,
+            pp. 1–7.</li>
+        <li id="muller-2025">Müller, M. (2025). <em>Ten Minute Physics</em> [source code]. GitHub, <a
+            href="https://github.com/matthias-research/pages/tree/62fa5a972572338a9afb7f50bfd22aa8d7d90e19/tenMinutePhysics">commit
+            62fa5a9</a>.</li>
+        <li>Müller, M., Heidelberger, B., Hennix, M. and Ratcliff, J. (2007). <a
+            href="https://doi.org/10.1016/j.jvcir.2007.01.005">Position based dynamics</a>.
+            <em>Journal of Visual Communication and Image Representation</em>, 18(2), pp.
+            109–118.</li>
+        <li>Müller, M., Macklin, M., Chentanez, N., Jeschke, S. and Kim, T.-Y. (2020). <a
+            href="https://matthias-research.github.io/pages/publications/PBDBodies.pdf">Detailed
+            rigid body simulation with extended position based dynamics</a>. <em>Computer Graphics
+            Forum</em>, 39(8), pp. 101–112.</li>
+        <li id="gpt">OpenAI. (2026). <em>GPT-6.2 Astra</em> [large language model].</li>
+    </ul>
+    <h2 id="related-work">Related work</h2>
+    <ul>
+        <li>Heinemann, C. and contributors. <a
+            href="https://alien-project.org/index.html"><em>ALIEN: Artificial Life
+            Environment</em></a> [software].</li>
+        <li>Jenson, S. (2019). <a
+            href="https://cargocollective.com/sagejenson/physarum"><em>Physarum</em></a> [artist’s
+            writeup], February.</li>
+        <li>Mahadevan, L. <a
+            href="https://seas.harvard.edu/person/l-mahadevan"><em>Faculty profile</em></a>.
+            Harvard University.</li>
+        <li>Miller, A. <a
+            href="https://www.instagram.com/space.filler.art/"><em>SPACEFILLER</em></a> [Instagram
+            profile].</li>
+        <li>Nervous System. <a
+            href="https://n-e-r-v-o-u-s.com/projects/"><em>Projects</em></a>.</li>
+        <li>Turk, G. (2021). <a href="https://faculty.cc.gatech.edu/~turk/bio_sim/"><em>Simulation
+            of Biology</em></a> [course syllabus]. CS 7492, Georgia Institute of Technology,
+            spring semester.</li>
+    </ul>
+    </article>
+    </div>
+</main>
+<script src="2026-11-25-system.js"></script>
+<script src="2026-11-25-demo.js"></script>
+<script>
+    const outline = document.getElementById('outline');
+    const headings = Array.from(document.querySelectorAll('main h2:not(.byline)'));
+    let sectionNumber = 0;
+    for (const heading of headings) {
+        const title = heading.textContent.trim();
+        heading.id ||= 'section-' + title.toLowerCase().replace(/\s+/g, '-');
+        if (!heading.matches('#references, #related-work')) {
+            heading.prepend(++sectionNumber + '. ');
+        }
+        const link = document.createElement('a');
+        link.href = '#' + heading.id;
+        link.target = '_self';
+        link.textContent = heading.textContent.trim();
+        outline.append(link);
+    }
+    let endHeading;
+    function highlightSection() {
+        const atEnd = window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 1;
+        let index = headings.findLastIndex(heading =>
+            heading.getBoundingClientRect().top <= window.innerHeight / 4);
+        if (atEnd) {
+            index = endHeading ?? headings.length - 1;
+        } else {
+            endHeading = undefined;
+        }
+        const current = outline.children[Math.max(index, 0)];
+        if (!current.hasAttribute('aria-current')) {
+            outline.querySelector('[aria-current]')?.removeAttribute('aria-current');
+            current.setAttribute('aria-current', 'location');
+        }
+    }
+    // Short sections near the bottom can share the same scroll position.
+    function highlightFragment() {
+        const index = headings.indexOf(document.querySelector(':target'));
+        if (index >= 0 && headings[index].getBoundingClientRect().top >= -1) {
+            endHeading = index;
+        }
+        highlightSection();
+    }
+    outline.addEventListener('click', () => requestAnimationFrame(highlightFragment));
+    window.addEventListener('hashchange', highlightFragment);
+    window.addEventListener('pageshow', highlightFragment);
+    window.addEventListener('scroll', highlightSection, {passive: true});
+    window.addEventListener('resize', highlightSection);
+    if (location.hash === '#colour' || location.hash === '#similar-colour') {
+        location.replace('#colour-forces');
+    }
+    startGrowthDemos();
+    highlightSection();
+</script>
+</body>
+</html>
