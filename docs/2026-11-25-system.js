@@ -752,7 +752,7 @@ function setupSystem(w, mode) {
         'dock-range': [16, 2030],
         division: [10000, 2032], 'oriented-sheet': [512, 2033], 'differential-sheet': [10000, 2034],
         'dividing-string': [1870, 2035], 'oriented-mesh': [536, 2036],
-        'interior-division': [100, 2037], 'interior-strain': [100, 2037], 'grow-hair': [1000, null]};
+        'interior-division': [100, 2037], 'interior-strain': [100, 2037], 'grow-hair': [3895, null]};
     if (!Object.hasOwn(setups, mode)) {
         throw new RangeError('Unknown growth system: ' + mode);
     }
@@ -790,11 +790,11 @@ function setupSystem(w, mode) {
         extra.push(['angular acceleration', behaviour ? 639.4 : 0, -2000, 2000, 0.1]);
     }
     if (hairDemo) {
-        extra.unshift(['hair strands', 60, 0, 64, 1],
+        extra.unshift(['hair strands', 64, 0, 64, 1],
             ['hair curl (°)', 14, 0, 40, 1],
             ['min strand growth time (s)', 4, 0, 60, 0.5],
-            ['max strand growth time (s)', 35, 0, 60, 0.5],
-            ['max connection age (s)', 10, 0, 30, 0.25],
+            ['max strand growth time (s)', 55.5, 0, 60, 0.5],
+            ['max connection age (s)', 5, 0, 30, 0.25],
             ...Object.values(typeColours));
     }
     if (mode === 'docks' || search) {
