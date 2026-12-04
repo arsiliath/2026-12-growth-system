@@ -19,8 +19,7 @@ const mainParams = {
     'interior-strain': ['strain threshold', 'division interval', 'connection range',
         'connection angle', 'docks'],
     'grow-hair': ['hair strands', 'hair curl (°)', 'min strand growth time (s)',
-        'max strand growth time (s)', 'max divisions per turn', 'docks', 'max connection age (s)',
-        ...Object.values(typeColours).map(([name]) => name)]
+        'max strand growth time (s)', 'max divisions per turn', 'docks', 'max connection age (s)']
 };
 
 function fit(w) {
@@ -182,21 +181,6 @@ function sliders(w, seed, base, extra = [], secondPreset) {
         toggle.textContent = extraParams.hidden ? 'All' : 'show less';
     };
     buttons.append(restart, reset, toggle);
-    if (id === 'grow-hair') {
-        const randomize = document.createElement('button');
-        randomize.textContent = 'Randomize colours';
-        randomize.onclick = () => {
-            let hue = Math.random() * 360;
-            const ctx = canvases[i].getContext('2d');
-            const palette = Object.values(typeColours);
-            for (const [name] of palette) {
-                ctx.fillStyle = `hsl(${hue} 75% ${55 + Math.random() * 15}%)`;
-                setParam(name, ctx.fillStyle);
-                hue += 360 / palette.length;
-            }
-        };
-        buttons.append(randomize);
-    }
     if (secondPreset) {
         const second = document.createElement('button');
         second.textContent = 'Reset params 2';
@@ -211,6 +195,21 @@ function sliders(w, seed, base, extra = [], secondPreset) {
         if (!main.includes(name)) {
             extraParams.append(input.parentElement);
         }
+    }
+    if (id === 'grow-hair') {
+        const randomize = document.createElement('button');
+        randomize.textContent = 'Randomize colours';
+        randomize.onclick = () => {
+            let hue = Math.random() * 360;
+            const ctx = canvases[i].getContext('2d');
+            const palette = Object.values(typeColours);
+            for (const [name] of palette) {
+                ctx.fillStyle = `hsl(${hue} 75% ${55 + Math.random() * 15}%)`;
+                setParam(name, ctx.fillStyle);
+                hue += 360 / palette.length;
+            }
+        };
+        extraParams.querySelector('input[type=color]').parentElement.before(randomize);
     }
     panel.append(buttons, extraParams);
     canvases[i].after(panel);

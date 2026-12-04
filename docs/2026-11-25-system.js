@@ -790,8 +790,8 @@ function setupSystem(w, mode) {
         extra.push(['angular acceleration', behaviour ? 639.4 : 0, -2000, 2000, 0.1]);
     }
     if (hairDemo) {
-        extra.unshift(['hair strands', 19, 0, 64, 1],
-            ['hair curl (°)', 36, 0, 40, 1],
+        extra.unshift(['hair strands', 60, 0, 64, 1],
+            ['hair curl (°)', 14, 0, 40, 1],
             ['min strand growth time (s)', 4, 0, 60, 0.5],
             ['max strand growth time (s)', 35, 0, 60, 0.5],
             ['max connection age (s)', 10, 0, 30, 0.25],
@@ -1570,12 +1570,12 @@ function setupSystem(w, mode) {
         : divisionPair ? [0, 0.2, 10, 0.1]
         : [0, fromColumn ? 1 : 0, fixedSheet ? 8 : 5, rangeDemo ? 0 : 0.06];
     const cellSize = fixedSheet ? 3.5 : fromColumn ? 2 : radius;
-    const base = hairDemo ? [256, count, 3.25, 0, 0.21, 5, 0]
+    const base = hairDemo ? [256, count, 1.5, 0, 0.21, 5, 0]
         : [fixedSheet ? 512 : 256, count, cellSize, ...settings];
     if (hairDemo) {
-        const defaults = {'dock gap': 0.25, docks: 8, 'dock alignment': 0.25,
-            'connection range': 4, 'strain threshold': 2.3, 'division interval': 0.05,
-            'max divisions per turn': 33};
+        const defaults = {'dock gap': 0, docks: 8, 'dock alignment': 0.25,
+            'connection range': 4, 'strain threshold': 2.3, 'division interval': 0.15,
+            'max divisions per turn': 12};
         for (const spec of extra) {
             spec[1] = defaults[spec[0]] ?? spec[1];
         }
