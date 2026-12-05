@@ -19,7 +19,8 @@ const mainParams = {
     'interior-strain': ['strain threshold', 'division interval', 'connection range',
         'connection angle', 'docks'],
     'grow-hair': ['hair strands', 'hair curl (°)', 'min strand growth time (s)',
-        'max strand growth time (s)', 'max divisions per turn', 'docks', 'max connection age (s)']
+        'max strand growth time (s)', 'division interval', 'max divisions per turn',
+        'docks', 'max connection age (s)']
 };
 
 function fit(w) {
