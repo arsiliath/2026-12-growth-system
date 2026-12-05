@@ -20,6 +20,7 @@
     <style>
         body { margin: 0; padding: 1.5rem clamp(1rem, 4vw, 3rem) 3rem; }
         main { max-width: 58rem; margin-inline: auto; }
+        main > video { display: block; width: 100%; height: auto; }
         h1 { margin-block: 2.5rem 0.875rem; font-size: 2.25rem; }
         .byline { display: flex; flex-wrap: wrap; gap: 0.75em;
             margin-block: 0 3rem; font-size: 1rem; }
@@ -79,10 +80,10 @@
 </head>
 <body bgcolor="#ffffff" text="#111111">
 <main>
+    <video src="examples.mp4" width="1280" height="720" autoplay loop muted playsinline
+        aria-label="Growth system examples"></video>
     <h1>2019 Growth System</h1>
     <h2 class="byline">Arsiliath <time datetime="2026-12-01">2026-12-01</time></h2>
-    <p>
-    </p>
 
     <div class="sections">
     <nav id="outline" aria-label="Page outline"></nav>
